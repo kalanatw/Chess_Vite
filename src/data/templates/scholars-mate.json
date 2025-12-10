@@ -1,0 +1,185 @@
+{
+  "metadata": {
+    "title": "Scholar's Mate and Defense",
+    "author": "Chess Coach",
+    "difficulty": "beginner",
+    "description": "Learn the famous Scholar's Mate attack and, more importantly, how to defend against it! A crucial lesson for every beginner.",
+    "tags": ["tactics", "beginner", "checkmate", "defense"],
+    "createdAt": "2025-12-06T00:00:00Z",
+    "version": "1.0"
+  },
+  "startPosition": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "moves": {
+    "white": [
+      {
+        "moveNumber": 1,
+        "color": "w",
+        "san": "e4",
+        "from": "e2",
+        "to": "e4",
+        "piece": "p",
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1"
+      },
+      {
+        "moveNumber": 2,
+        "color": "w",
+        "san": "Bc4",
+        "from": "f1",
+        "to": "c4",
+        "piece": "b",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQKBNR b KQkq - 1 2"
+      },
+      {
+        "moveNumber": 3,
+        "color": "w",
+        "san": "Qh5",
+        "from": "d1",
+        "to": "h5",
+        "piece": "q",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/2B1P3/2N5/PPPP1PPP/R1B1K1NR b KQkq - 2 3"
+      },
+      {
+        "moveNumber": 4,
+        "color": "w",
+        "san": "Qxf7#",
+        "from": "h5",
+        "to": "f7",
+        "piece": "q",
+        "captured": "p",
+        "isCheck": true,
+        "isCheckmate": true,
+        "fen": "rnbqkbnr/pppp1Qpp/8/4p3/2B1P3/2N5/PPPP1PPP/R1B1K1NR b KQkq - 0 4"
+      }
+    ],
+    "black": [
+      {
+        "moveNumber": 1,
+        "color": "b",
+        "san": "e5",
+        "from": "e7",
+        "to": "e5",
+        "piece": "p",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2"
+      },
+      {
+        "moveNumber": 2,
+        "color": "b",
+        "san": "Nc6",
+        "from": "b8",
+        "to": "c6",
+        "piece": "n",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/8/PPPP1PPP/RNBQKBNR w KQkq - 2 3"
+      },
+      {
+        "moveNumber": 3,
+        "color": "b",
+        "san": "Nf6",
+        "from": "g8",
+        "to": "f6",
+        "piece": "n",
+        "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/2N5/PPPP1PPP/R1B1K1NR w KQkq - 3 4"
+      }
+    ]
+  },
+  "hints": [
+    {
+      "moveNumber": 2,
+      "color": "w",
+      "level": "subtle",
+      "text": "Notice where the white bishop is pointing. What square looks weak?",
+      "explanation": "In the opening, f7 (and f2 for White) is the weakest square because it's only defended by the king. Attacking weak squares can create dangerous threats."
+    },
+    {
+      "moveNumber": 2,
+      "color": "w",
+      "level": "moderate",
+      "text": "The bishop on c4 is aiming at f7, which is only defended by the king.",
+      "highlightSquares": ["c4", "f7"],
+      "explanation": "When a square is only defended by the king, it becomes a prime target for attack. If we can attack f7 with two pieces, Black will be in serious danger because the king can't defend it twice.",
+      "bestMove": "Bc4"
+    },
+    {
+      "moveNumber": 2,
+      "color": "w",
+      "level": "explicit",
+      "text": "White plays Bc4 attacking f7. This is setting up the Scholar's Mate trap!",
+      "bestMove": "Bc4",
+      "explanation": "The c4 bishop targets f7, the weakest square in Black's position early in the game."
+    },
+    {
+      "moveNumber": 3,
+      "color": "w",
+      "level": "subtle",
+      "text": "The queen can join the attack on f7. Where should she go?",
+      "explanation": "Bringing multiple pieces to attack the same target is a fundamental chess tactic. When two pieces attack one defender, the defender often can't survive."
+    },
+    {
+      "moveNumber": 3,
+      "color": "w",
+      "level": "moderate",
+      "text": "The queen can reach f7 by going to h5. This creates a double attack!",
+      "highlightSquares": ["h5", "f7"],
+      "explanation": "Qh5 attacks f7 with both the queen and bishop. Black must defend immediately or face checkmate. This is why developing pieces before bringing out the queen is important - your opponent can create threats like this!",
+      "bestMove": "Qh5"
+    },
+    {
+      "moveNumber": 3,
+      "color": "w",
+      "level": "explicit",
+      "text": "Qh5 attacks f7 with both queen and bishop! If Black doesn't defend, it's checkmate next move.",
+      "bestMove": "Qh5",
+      "highlightSquares": ["h5", "f7"],
+      "explanation": "The queen on h5 combines with the bishop to create a double attack on f7."
+    },
+    {
+      "moveNumber": 3,
+      "color": "b",
+      "level": "subtle",
+      "text": "Danger! Your f7 pawn is attacked twice. How can you defend it?",
+      "explanation": "When you're under attack, you have three choices: defend the target, block the attack, or create a counter-threat. Here, defending or blocking are your best options."
+    },
+    {
+      "moveNumber": 3,
+      "color": "b",
+      "level": "moderate",
+      "text": "You need to defend f7 or block the attack. The knight on g8 can help!",
+      "highlightSquares": ["f7", "f6", "e7"],
+      "explanation": "The knight can jump to f6, blocking the queen's diagonal attack on f7. This move solves your problem while also developing your knight - that's efficient! Avoid g6, which weakens your king and loses material.",
+      "bestMove": "Nf6"
+    },
+    {
+      "moveNumber": 3,
+      "color": "b",
+      "level": "explicit",
+      "text": "Play Nf6! This blocks the queen's attack and develops your knight. Never play g6 here!",
+      "bestMove": "Nf6",
+      "alternatives": ["Qe7", "Qf6"],
+      "explanation": "Nf6 develops a piece while blocking the queen's attack on f7. Playing g6 weakens your kingside and loses the rook after Qxg6+."
+    },
+    {
+      "moveNumber": 4,
+      "color": "w",
+      "level": "explicit",
+      "text": "If Black didn't defend properly, Qxf7# is checkmate! The king is trapped.",
+      "bestMove": "Qxf7#",
+      "explanation": "This is Scholar's Mate: the queen takes f7 with check, and the king has no escape squares."
+    }
+  ],
+  "annotations": {
+    "1": {
+      "white": "White starts with the most popular opening move.",
+      "black": "Black responds symmetrically."
+    },
+    "2": {
+      "white": "The bishop targets f7 immediately - an aggressive early attack.",
+      "black": "Developing the knight is good, but Black needs to watch for threats!"
+    },
+    "3": {
+      "white": "The queen comes out early to join the attack. This is Scholar's Mate setup.",
+      "black": "Nf6 is the correct defense - it blocks the queen and develops a piece."
+    },
+    "4": {
+      "white": "If Black made a mistake (like playing Nc6 or g6), this would be checkmate!"
+    }
+  }
+}

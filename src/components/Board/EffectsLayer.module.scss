@@ -1,0 +1,16 @@
+@use '../../styles' as *;
+
+.effectsLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; // Don't intercept board interactions
+  overflow: hidden;
+  z-index: 10;
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none !important;
+  }
+}

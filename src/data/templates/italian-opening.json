@@ -1,0 +1,161 @@
+{
+  "metadata": {
+    "title": "Italian Opening for Beginners",
+    "author": "Chess Coach",
+    "difficulty": "beginner",
+    "description": "Learn how to control the center and develop pieces quickly with the Italian Opening. Perfect for kids learning their first chess opening!",
+    "tags": ["opening", "beginner", "italian-game", "development"],
+    "createdAt": "2025-12-06T00:00:00Z",
+    "version": "1.0"
+  },
+  "startPosition": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "moves": {
+    "white": [
+      {
+        "moveNumber": 1,
+        "color": "w",
+        "san": "e4",
+        "from": "e2",
+        "to": "e4",
+        "piece": "p",
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1"
+      },
+      {
+        "moveNumber": 2,
+        "color": "w",
+        "san": "Nf3",
+        "from": "g1",
+        "to": "f3",
+        "piece": "n",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2"
+      },
+      {
+        "moveNumber": 3,
+        "color": "w",
+        "san": "Bc4",
+        "from": "f1",
+        "to": "c4",
+        "piece": "b",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3"
+      }
+    ],
+    "black": [
+      {
+        "moveNumber": 1,
+        "color": "b",
+        "san": "e5",
+        "from": "e7",
+        "to": "e5",
+        "piece": "p",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2"
+      },
+      {
+        "moveNumber": 2,
+        "color": "b",
+        "san": "Nc6",
+        "from": "b8",
+        "to": "c6",
+        "piece": "n",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+      },
+      {
+        "moveNumber": 3,
+        "color": "b",
+        "san": "Bc5",
+        "from": "f8",
+        "to": "c5",
+        "piece": "b",
+        "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 3 4"
+      }
+    ]
+  },
+  "hints": [
+    {
+      "moveNumber": 1,
+      "color": "w",
+      "level": "subtle",
+      "text": "What's the most important part of the chessboard?",
+      "explanation": "The center squares (e4, d4, e5, d5) are the most important because pieces placed there control more of the board and have more mobility."
+    },
+    {
+      "moveNumber": 1,
+      "color": "w",
+      "level": "moderate",
+      "text": "Look at the center squares (e4, d4, e5, d5). Can you put a pawn there?",
+      "highlightSquares": ["e4", "d4"],
+      "explanation": "Moving a pawn to e4 or d4 claims important central space and opens lines for your bishops and queen. Starting with 1.e4 is aggressive and creates immediate central pressure.",
+      "bestMove": "e4"
+    },
+    {
+      "moveNumber": 1,
+      "color": "w",
+      "level": "explicit",
+      "text": "Play e4! This move controls the center and opens lines for your bishop and queen.",
+      "bestMove": "e4",
+      "alternatives": ["d4"],
+      "explanation": "Opening with e4 follows the principle of controlling the center. It also develops your pieces by opening diagonals for your light-squared bishop and queen."
+    },
+    {
+      "moveNumber": 2,
+      "color": "w",
+      "level": "subtle",
+      "text": "Time to bring out a knight! Which one attacks the e5 pawn?",
+      "explanation": "Knights are powerful pieces when developed toward the center. Developing your knights early helps you control important squares and prepares for castling."
+    },
+    {
+      "moveNumber": 2,
+      "color": "w",
+      "level": "moderate",
+      "text": "The knight on g1 can jump to f3 and attack the e5 pawn.",
+      "highlightSquares": ["f3", "e5"],
+      "explanation": "Playing Nf3 does three important things: it develops a knight toward the center, attacks Black's e5 pawn, and prepares to castle kingside for king safety.",
+      "bestMove": "Nf3"
+    },
+    {
+      "moveNumber": 2,
+      "color": "w",
+      "level": "explicit",
+      "text": "Play Nf3! This develops a piece and attacks the e5 pawn.",
+      "bestMove": "Nf3",
+      "explanation": "Nf3 develops a knight toward the center, attacks Black's e5 pawn, and prepares to castle kingside."
+    },
+    {
+      "moveNumber": 3,
+      "color": "w",
+      "level": "subtle",
+      "text": "Your bishop on f1 wants to join the party. Where's a good attacking square?",
+      "explanation": "Bishops are strongest when they aim at important squares or weaknesses in the opponent's position. Look for diagonal lines that point toward your opponent's king."
+    },
+    {
+      "moveNumber": 3,
+      "color": "w",
+      "level": "moderate",
+      "text": "The c4 square is perfect for your bishop. From there, it aims at f7 near Black's king.",
+      "highlightSquares": ["c4", "f7"],
+      "explanation": "Placing your bishop on c4 creates the Italian Opening. The f7 square is Black's weakest point because only the king defends it. Your bishop puts immediate pressure on this weakness.",
+      "bestMove": "Bc4"
+    },
+    {
+      "moveNumber": 3,
+      "color": "w",
+      "level": "explicit",
+      "text": "Play Bc4! This is the Italian Opening. Your bishop aims at f7, Black's weakest square.",
+      "bestMove": "Bc4",
+      "explanation": "Bc4 completes the Italian Opening setup. The bishop attacks f7, which is only defended by Black's king. This creates early pressure."
+    }
+  ],
+  "annotations": {
+    "1": {
+      "white": "The King's Pawn Opening (1.e4) is the most popular first move in chess.",
+      "black": "Black mirrors White's central control with 1...e5."
+    },
+    "2": {
+      "white": "Developing the knight to f3 is natural and strong.",
+      "black": "Nc6 develops a piece and defends the e5 pawn."
+    },
+    "3": {
+      "white": "The Italian Opening is complete! This is one of the oldest and most reliable openings.",
+      "black": "Black develops the bishop and creates the Giuoco Piano position."
+    }
+  }
+}

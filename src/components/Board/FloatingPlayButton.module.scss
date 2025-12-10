@@ -1,0 +1,66 @@
+@use '../../styles' as *;
+
+.floatingPlayButton {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 1000;
+  @include glass-card;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: white;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 16px rgba(255, 149, 0, 0.4);
+  border: none;
+
+  &:hover:not(:disabled) {
+    transform: scale(1.15);
+    box-shadow: 0 8px 24px rgba(255, 149, 0, 0.6);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: rgba(255, 149, 0, 0.3);
+  }
+
+  &.playing {
+    background: var(--accent-red);
+    animation: playPulse 1s ease-in-out infinite;
+  }
+
+  .icon {
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (max-width: $tablet - 1) {
+    bottom: 1rem;
+    right: 1rem;
+    width: 56px;
+    height: 56px;
+    font-size: 1.25rem;
+  }
+}
+
+@keyframes playPulse {
+  0%, 100% {
+    box-shadow: 0 6px 16px rgba(255, 59, 48, 0.4);
+  }
+  50% {
+    box-shadow: 0 8px 24px rgba(255, 59, 48, 0.8);
+  }
+}

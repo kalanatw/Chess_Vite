@@ -1,0 +1,9 @@
+@use '../../styles' as *;
+
+.particleCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 35;
+  pointer-events: none;
+}

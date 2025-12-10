@@ -1,0 +1,137 @@
+@use '../../styles' as *;
+
+.header {
+  background-color: $color-light;
+  box-shadow: $shadow-md;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+
+  @include respond-to(tablet) {
+    padding: 0 1.5rem;
+  }
+
+  @include respond-to(desktop) {
+    padding: 0 2rem;
+  }
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 4rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: $color-dark;
+
+  .icon {
+    font-size: 1.5rem;
+  }
+
+  .title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $color-primary;
+  }
+}
+
+.desktopNav {
+  display: none;
+  gap: 2rem;
+
+  @include respond-to(tablet) {
+    display: flex;
+  }
+}
+
+.navLink {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $color-gray-700;
+  transition: color 0.2s;
+
+  &:hover {
+    color: $color-primary;
+  }
+
+  &.active {
+    color: $color-primary;
+    border-bottom: 2px solid $color-primary;
+  }
+}
+
+.menuButton {
+  display: block;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  border: none;
+  background: none;
+  color: $color-gray-700;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+
+  &:hover {
+    background-color: $color-gray-100;
+  }
+
+  &:focus {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+
+  @include respond-to(tablet) {
+    display: none;
+  }
+
+  svg {
+    height: 1.5rem;
+    width: 1.5rem;
+  }
+}
+
+.mobileNav {
+  display: block;
+  padding: 1rem 0;
+
+  @include respond-to(tablet) {
+    display: none;
+  }
+}
+
+.mobileNavLink {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  color: $color-gray-700;
+  transition: all 0.2s;
+  margin-bottom: 0.5rem;
+  min-height: 44px;
+
+  &:hover {
+    background-color: $color-gray-100;
+  }
+
+  &.active {
+    color: $color-primary;
+    background-color: #E0F2FE;
+  }
+}

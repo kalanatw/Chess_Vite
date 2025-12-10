@@ -1,0 +1,75 @@
+@use '../../styles' as *;
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: -100%; // Start off-screen
+  width: 85vw;
+  max-width: 400px;
+  height: 100vh;
+  background: white;
+  box-shadow: $shadow-2xl;
+  z-index: 999;
+  transition: right 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  overflow-y: auto;
+
+  &.drawerOpen {
+    right: 0; // Slide in
+  }
+}
+
+.closeButton {
+  position: sticky;
+  top: 0;
+  right: 0;
+  float: right;
+  margin: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  background: $color-gray-100;
+  color: $color-gray-700;
+  font-size: 1.75rem;
+  line-height: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 10;
+
+  &:hover {
+    background: $color-gray-200;
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.drawerContent {
+  padding: 1rem;
+  clear: both; // Clear the float from closeButton
+}

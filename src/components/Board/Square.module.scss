@@ -1,0 +1,45 @@
+@use '../../styles' as *;
+
+.square {
+  position: relative;
+  transition: background-color 0.2s ease;
+
+  &.illegalAttempt {
+    animation: bounceIllegal 400ms ease-out;
+  }
+
+  &.legalMove::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30%;
+    height: 30%;
+    background: var(--accent-cyan);
+    border-radius: 50%;
+    opacity: 0.4;
+    box-shadow: var(--shadow-glow-cyan);
+    pointer-events: none;
+  }
+
+  &.selected {
+    background-color: rgba(255, 255, 0, 0.4) !important;
+  }
+}
+
+@keyframes bounceIllegal {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-8px); }
+  50% { transform: translateY(-4px); }
+  75% { transform: translateY(-2px); }
+}
+
+// Chess square colors
+.light {
+  background-color: #f0d9b5; // Classic light square
+}
+
+.dark {
+  background-color: #b58863; // Classic dark square
+}

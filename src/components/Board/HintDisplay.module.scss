@@ -1,0 +1,177 @@
+@use '../../styles' as *;
+
+.hintDisplay {
+  width: 100%;
+  padding: 1rem;
+  background: $color-gray-50;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+
+  &.active {
+    background: white;
+    border: 2px solid $color-accent;
+    box-shadow: $shadow-md;
+  }
+}
+
+.annotation {
+  background: linear-gradient(135deg, rgba($color-primary, 0.05), rgba($color-accent, 0.05));
+  border-left: 4px solid $color-primary;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 0.5rem;
+}
+
+.annotationHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+
+  h4 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $color-primary;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+}
+
+.annotationIcon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.annotationText {
+  font-size: 0.875rem;
+  color: $color-gray-700;
+  line-height: 1.6;
+  margin: 0;
+  font-style: italic;
+}
+
+.annotationImportance {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: rgba($color-accent, 0.1);
+  border-left: 3px solid $color-accent;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  color: $color-gray-800;
+}
+
+.noHint {
+  text-align: center;
+
+  p {
+    color: $color-gray-600;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.hintButtons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hintHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.levelBadge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  text-transform: uppercase;
+
+  &.levelSubtle {
+    background: rgba(59, 130, 246, 0.1);
+    color: rgb(59, 130, 246);
+  }
+
+  &.levelModerate {
+    background: rgba(251, 191, 36, 0.1);
+    color: rgb(251, 191, 36);
+  }
+
+  &.levelExplicit {
+    background: rgba(239, 68, 68, 0.1);
+    color: rgb(239, 68, 68);
+  }
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: $color-gray-400;
+  cursor: pointer;
+  padding: 0;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.25rem;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: $color-gray-100;
+    color: $color-gray-600;
+  }
+}
+
+.hintContent {
+  margin-bottom: 1rem;
+}
+
+.hintText {
+  font-size: 1rem;
+  color: $color-gray-800;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.explanation,
+.bestMove,
+.alternatives,
+.highlightInfo {
+  font-size: 0.875rem;
+  color: $color-gray-700;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: $color-gray-50;
+  border-radius: 0.25rem;
+
+  strong {
+    color: $color-gray-800;
+  }
+
+  code {
+    background: white;
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    font-family: 'Courier New', monospace;
+    color: $color-primary;
+  }
+}
+
+.highlightInfo {
+  background: rgba($color-accent, 0.05);
+  border-left: 3px solid $color-accent;
+  color: $color-gray-800;
+}
+
+.hintActions {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}

@@ -1,0 +1,149 @@
+@use '../../styles' as *;
+
+.customChessBoard {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+}
+
+.boardGrid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  aspect-ratio: 1; // Ensures square board
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: $shadow-md;
+  position: relative;
+}
+
+// Board notation container - positioned OUTSIDE the grid
+.boardNotation {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2; // Above board squares
+}
+
+// File labels container (a-h) - positioned at bottom
+.fileLabels {
+  position: absolute;
+  bottom: -24px; // Position below board
+  left: 0;
+  right: 0;
+  height: 20px;
+  display: flex;
+  align-items: center;
+
+  @include respond-to(tablet) {
+    bottom: -28px;
+  }
+
+  @include respond-to(desktop) {
+    bottom: -32px;
+  }
+}
+
+// Rank labels container (1-8) - positioned at left
+.rankLabels {
+  position: absolute;
+  left: -24px; // Position left of board
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  @include respond-to(tablet) {
+    left: -28px;
+  }
+
+  @include respond-to(desktop) {
+    left: -32px;
+  }
+}
+
+// Individual file label (a, b, c, etc.)
+.fileLabel {
+  position: absolute;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.6);
+  user-select: none;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-50%); // Center horizontally on position
+  // left is set via inline style: (index + 0.5) * 12.5%
+
+  @include respond-to(tablet) {
+    font-size: 0.875rem;
+  }
+
+  @include respond-to(desktop) {
+    font-size: 1rem;
+  }
+}
+
+// Individual rank label (1, 2, 3, etc.)
+.rankLabel {
+  position: absolute;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.6);
+  user-select: none;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%); // Center vertically on position
+  // top is set via inline style: (index + 0.5) * 12.5%
+
+  @include respond-to(tablet) {
+    font-size: 0.875rem;
+  }
+
+  @include respond-to(desktop) {
+    font-size: 1rem;
+  }
+}
+
+.draggedPiece {
+  position: fixed;
+  width: 64px;
+  height: 64px;
+  z-index: 1000;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  // Piece inside dragged overlay
+  :global(.piece) {
+    font-size: 4rem;
+    transform: scale(1.2);
+    filter: brightness(1.1);
+  }
+}
+
+// Animations
+@keyframes snapback {
+  0% {
+    transform: translate(var(--dx), var(--dy));
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

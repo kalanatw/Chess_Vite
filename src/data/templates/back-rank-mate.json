@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "title": "Back Rank Mate Pattern",
+    "author": "Chess Coach",
+    "difficulty": "beginner",
+    "description": "Learn the deadly back rank checkmate pattern! When a king is trapped behind its own pawns, a rook can deliver checkmate.",
+    "tags": ["endgame", "beginner", "checkmate", "pattern"],
+    "createdAt": "2025-12-06T00:00:00Z",
+    "version": "1.0"
+  },
+  "startPosition": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+  "moves": {
+    "white": [
+      {
+        "moveNumber": 1,
+        "color": "w",
+        "san": "Re8#",
+        "from": "e1",
+        "to": "e8",
+        "piece": "r",
+        "isCheck": true,
+        "isCheckmate": true,
+        "fen": "4R1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 1 1"
+      }
+    ],
+    "black": []
+  },
+  "hints": [
+    {
+      "moveNumber": 1,
+      "color": "w",
+      "level": "subtle",
+      "text": "Look at the black king on g8. Can it move to any square?"
+    },
+    {
+      "moveNumber": 1,
+      "color": "w",
+      "level": "moderate",
+      "text": "The black king is trapped by its own pawns on f7, g7, and h7. This is called being trapped on the back rank!",
+      "highlightSquares": ["g8", "f7", "g7", "h7"]
+    },
+    {
+      "moveNumber": 1,
+      "color": "w",
+      "level": "explicit",
+      "text": "Play Re8#! This is checkmate because the king cannot escape the 8th rank.",
+      "bestMove": "Re8#",
+      "explanation": "This is a back rank mate. The rook delivers check on the 8th rank, and the king has no escape squares because its own pawns block the 7th rank. The king is checkmated!"
+    }
+  ],
+  "annotations": {
+    "1": {
+      "white": "Back rank checkmate! The rook on e8 gives check, and the black king has no escape. The pawns on f7, g7, and h7 block all the king's escape squares."
+    }
+  }
+}

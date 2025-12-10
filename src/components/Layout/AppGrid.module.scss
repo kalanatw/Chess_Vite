@@ -1,0 +1,21 @@
+@use '../../styles' as *;
+
+.appGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  height: 100vh;
+  overflow: hidden;
+
+  // Mobile (stacked layout)
+  @media (max-width: #{$tablet - 1}px) {
+    grid-template-rows: 1fr auto;
+  }
+
+  // Board maximized mode (hide sidebar)
+  &.boardMaximized {
+    // Hide HUD on maximized
+    aside[id="mission-hud"] {
+      display: none;
+    }
+  }
+}

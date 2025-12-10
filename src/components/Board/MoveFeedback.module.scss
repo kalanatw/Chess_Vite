@@ -1,0 +1,169 @@
+@use '../../styles' as *;
+
+.feedbackToast {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 9999;
+  min-width: 320px;
+  max-width: 400px;
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: $shadow-2xl;
+  overflow: hidden;
+  animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  @media (max-width: 640px) {
+    top: 1rem;
+    right: 1rem;
+    left: 1rem;
+    min-width: auto;
+    max-width: none;
+  }
+
+  &.correct {
+    border-left: 4px solid rgb(34, 197, 94);
+  }
+
+  &.incorrect {
+    border-left: 4px solid rgb(239, 68, 68);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.feedbackContent {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.iconWrapper {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+
+  .correct & {
+    background: rgba(34, 197, 94, 0.1);
+    color: rgb(34, 197, 94);
+  }
+
+  .incorrect & {
+    background: rgba(239, 68, 68, 0.1);
+    color: rgb(239, 68, 68);
+  }
+}
+
+.icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  animation: iconPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes iconPop {
+  0% {
+    transform: scale(0) rotate(-180deg);
+  }
+  50% {
+    transform: scale(1.2) rotate(0deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.messageWrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+.message {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: $color-gray-900;
+  line-height: 1.4;
+
+  .correct & {
+    color: rgb(22, 163, 74);
+  }
+
+  .incorrect & {
+    color: rgb(220, 38, 38);
+  }
+}
+
+.closeButton {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: $color-gray-400;
+  cursor: pointer;
+  border-radius: 0.25rem;
+  transition: all 0.2s ease;
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  &:hover {
+    background: $color-gray-100;
+    color: $color-gray-600;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.progressBar {
+  width: 100%;
+  height: 3px;
+  background: $color-gray-200;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  width: 100%;
+  background: currentColor;
+  transform-origin: left;
+  animation: progressShrink linear forwards;
+
+  .correct & {
+    background: rgb(34, 197, 94);
+  }
+
+  .incorrect & {
+    background: rgb(239, 68, 68);
+  }
+}
+
+@keyframes progressShrink {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}

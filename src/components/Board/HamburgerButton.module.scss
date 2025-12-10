@@ -1,0 +1,86 @@
+@use '../../styles' as *;
+@use "sass:color";
+
+.hamburger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: $color-primary;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: color.adjust($color-primary, $lightness: -10%);
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.hamburgerBox {
+  width: 24px;
+  height: 18px;
+  display: inline-block;
+  position: relative;
+}
+
+.hamburgerInner {
+  display: block;
+  top: 50%;
+  margin-top: -2px;
+
+  &,
+  &::before,
+  &::after {
+    width: 24px;
+    height: 3px;
+    background-color: white;
+    border-radius: 4px;
+    position: absolute;
+    transition: transform 0.15s ease;
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    display: block;
+  }
+
+  &::before {
+    top: -8px;
+  }
+
+  &::after {
+    bottom: -8px;
+  }
+}
+
+// Animated X when open
+.hamburgerOpen {
+  .hamburgerInner {
+    transform: rotate(45deg);
+
+    &::before {
+      top: 0;
+      opacity: 0;
+    }
+
+    &::after {
+      bottom: 0;
+      transform: rotate(-90deg);
+    }
+  }
+}
+
+.hamburgerLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}

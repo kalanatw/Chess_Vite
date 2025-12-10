@@ -1,0 +1,183 @@
+{
+  "metadata": {
+    "title": "Knight Fork Tactics",
+    "author": "Chess Coach",
+    "difficulty": "beginner",
+    "description": "Learn how knights can attack two pieces at once with a fork! One of the most powerful tactical patterns in chess.",
+    "tags": ["tactics", "beginner", "fork", "knight"],
+    "createdAt": "2025-12-06T00:00:00Z",
+    "version": "1.0"
+  },
+  "startPosition": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "moves": {
+    "white": [
+      {
+        "moveNumber": 1,
+        "color": "w",
+        "san": "e4",
+        "from": "e2",
+        "to": "e4",
+        "piece": "p",
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1"
+      },
+      {
+        "moveNumber": 2,
+        "color": "w",
+        "san": "Nf3",
+        "from": "g1",
+        "to": "f3",
+        "piece": "n",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2"
+      },
+      {
+        "moveNumber": 3,
+        "color": "w",
+        "san": "Nxe5",
+        "from": "f3",
+        "to": "e5",
+        "piece": "n",
+        "captured": "p",
+        "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R b KQkq - 0 3"
+      },
+      {
+        "moveNumber": 4,
+        "color": "w",
+        "san": "Nxc6",
+        "from": "e5",
+        "to": "c6",
+        "piece": "n",
+        "captured": "n",
+        "fen": "rnbqkb1r/pppp1ppp/2N2n2/8/4P3/8/PPPP1PPP/RNBQKB1R b KQkq - 0 4"
+      },
+      {
+        "moveNumber": 5,
+        "color": "w",
+        "san": "Nxd8",
+        "from": "c6",
+        "to": "d8",
+        "piece": "n",
+        "captured": "q",
+        "fen": "rnbNkb1r/pppp1ppp/5n2/8/4P3/8/PPPP1PPP/RNBQKB1R b KQkq - 0 5"
+      }
+    ],
+    "black": [
+      {
+        "moveNumber": 1,
+        "color": "b",
+        "san": "e5",
+        "from": "e7",
+        "to": "e5",
+        "piece": "p",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2"
+      },
+      {
+        "moveNumber": 2,
+        "color": "b",
+        "san": "Nf6",
+        "from": "g8",
+        "to": "f6",
+        "piece": "n",
+        "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+      },
+      {
+        "moveNumber": 3,
+        "color": "b",
+        "san": "Nc6",
+        "from": "b8",
+        "to": "c6",
+        "piece": "n",
+        "fen": "r1bqkb1r/pppp1ppp/2n2n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 3 4"
+      },
+      {
+        "moveNumber": 4,
+        "color": "b",
+        "san": "dxc6",
+        "from": "d7",
+        "to": "c6",
+        "piece": "p",
+        "captured": "n",
+        "fen": "rnbqkb1r/ppp2ppp/2p2n2/8/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 5"
+      }
+    ]
+  },
+  "hints": [
+    {
+      "moveNumber": 3,
+      "color": "w",
+      "level": "subtle",
+      "text": "Your knight can capture the e5 pawn. Look at what squares it would attack from there!"
+    },
+    {
+      "moveNumber": 3,
+      "color": "w",
+      "level": "moderate",
+      "text": "If you play Nxe5, your knight will attack both c6 and d7 from the center!",
+      "highlightSquares": ["e5", "c6", "d7"]
+    },
+    {
+      "moveNumber": 3,
+      "color": "w",
+      "level": "explicit",
+      "text": "Play Nxe5! From e5, the knight attacks multiple important squares.",
+      "bestMove": "Nxe5",
+      "explanation": "Capturing the e5 pawn centralizes the knight and sets up potential forks."
+    },
+    {
+      "moveNumber": 4,
+      "color": "w",
+      "level": "subtle",
+      "text": "This is a FORK! Your knight attacks two pieces at once. Which should you take?"
+    },
+    {
+      "moveNumber": 4,
+      "color": "w",
+      "level": "moderate",
+      "text": "The knight on e5 attacks the c6 knight and can reach the d8 queen! Take the knight first.",
+      "highlightSquares": ["e5", "c6", "d8"]
+    },
+    {
+      "moveNumber": 4,
+      "color": "w",
+      "level": "explicit",
+      "text": "Play Nxc6! After Black recaptures, you can fork the king and queen with your next move.",
+      "bestMove": "Nxc6",
+      "explanation": "This is a classic knight fork pattern. After dxc6, the knight will jump to attack both king and queen!"
+    },
+    {
+      "moveNumber": 5,
+      "color": "w",
+      "level": "subtle",
+      "text": "Now comes the ROYAL FORK! Can you attack the king and queen at the same time?"
+    },
+    {
+      "moveNumber": 5,
+      "color": "w",
+      "level": "explicit",
+      "text": "Play Nxd8! This is a royal fork - attacking both king and queen. You win the queen!",
+      "bestMove": "Nxd8",
+      "highlightSquares": ["d8", "e8"],
+      "explanation": "A royal fork attacks the king and queen simultaneously. The king must move, and you win the queen - the most powerful piece!"
+    }
+  ],
+  "annotations": {
+    "1": {
+      "white": "Standard opening moves.",
+      "black": "Both sides develop normally."
+    },
+    "2": {
+      "white": "Developing the knight.",
+      "black": "Black develops the knight attacking the e4 pawn."
+    },
+    "3": {
+      "white": "Taking the e5 pawn and centralizing the knight.",
+      "black": "Black attacks the knight and defends."
+    },
+    "4": {
+      "white": "The knight fork begins! Taking the c6 knight sets up the royal fork.",
+      "black": "Forced to recapture the knight."
+    },
+    "5": {
+      "white": "Royal fork! The knight attacks both king on e8 and captures the queen on d8. Black must move the king and loses the queen."
+    }
+  }
+}

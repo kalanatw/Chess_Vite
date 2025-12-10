@@ -1,0 +1,230 @@
+@use '../../styles' as *;
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modalContent {
+  background: white;
+  border-radius: 1rem;
+  padding: 2rem;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: $shadow-2xl;
+  animation: slideUp 0.3s ease;
+
+  @media (max-width: 768px) {
+    padding: 1.5rem;
+    max-width: 90%;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modalHeader {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: $color-gray-900;
+    margin: 0 0 0.5rem 0;
+
+    @media (max-width: 768px) {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.lessonTitle {
+  font-size: 1.125rem;
+  color: $color-primary;
+  font-weight: 600;
+  margin: 0;
+}
+
+.modalBody {
+  margin-bottom: 1.5rem;
+}
+
+.instruction {
+  text-align: center;
+  font-size: 1rem;
+  color: $color-gray-600;
+  margin-bottom: 1.5rem;
+}
+
+.colorOptions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.colorButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem 1.5rem;
+  border: 3px solid $color-gray-300;
+  background: white;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, transparent 0%, rgba(0, 0, 0, 0.03) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-xl;
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  &:active {
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 640px) {
+    padding: 1.5rem 1rem;
+  }
+}
+
+.whiteButton {
+  &:hover {
+    border-color: #a8dadc;
+    background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: #457b9d;
+    box-shadow: 0 0 0 4px rgba(69, 123, 157, 0.1);
+  }
+}
+
+.blackButton {
+  &:hover {
+    border-color: #495057;
+    background: linear-gradient(to bottom, #ffffff, #f1f3f5);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: #212529;
+    box-shadow: 0 0 0 4px rgba(33, 37, 41, 0.1);
+  }
+}
+
+.pieceIcon {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  }
+
+  @media (max-width: 640px) {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+.whitePiece {
+  path {
+    stroke: #2c3e50;
+  }
+}
+
+.blackPiece {
+  path[fill="#000"] {
+    fill: #2c3e50;
+  }
+
+  path[stroke="#000"] {
+    stroke: #2c3e50;
+  }
+}
+
+.colorLabel {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: $color-gray-900;
+
+  @media (max-width: 640px) {
+    font-size: 1.125rem;
+  }
+}
+
+.colorDescription {
+  font-size: 0.875rem;
+  color: $color-gray-600;
+  font-style: italic;
+}
+
+.modalFooter {
+  text-align: center;
+  padding-top: 1rem;
+  border-top: 1px solid $color-gray-200;
+}
+
+.note {
+  font-size: 0.875rem;
+  color: $color-gray-600;
+  margin: 0;
+  line-height: 1.5;
+}

@@ -1,0 +1,293 @@
+// Variables
+$color-primary: #007AFF;
+$color-accent: #FF8C00;
+$color-dark: #000000;
+$color-light: #FFFFFF;
+$color-gray-50: #F9FAFB;
+$color-gray-100: #F3F4F6;
+$color-gray-200: #E5E7EB;
+$color-gray-300: #D1D5DB;
+$color-gray-400: #9CA3AF;
+$color-gray-500: #6B7280;
+$color-gray-600: #4B5563;
+$color-gray-700: #374151;
+$color-gray-800: #1F2937;
+$color-gray-900: #111827;
+
+// Shadows
+$shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+$shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+$shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+$shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+$shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+// Breakpoints
+$mobile: 320px;
+$tablet: 768px;
+$desktop: 1024px;
+$wide-desktop: 1920px;  // Full HD and above
+$ultrawide: 2560px;      // 2K/4K displays
+
+// Mixins
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == tablet {
+    @media (min-width: $tablet) { @content; }
+  }
+  @if $breakpoint == desktop {
+    @media (min-width: $desktop) { @content; }
+  }
+  @if $breakpoint == wide-desktop {
+    @media (min-width: $wide-desktop) { @content; }
+  }
+  @if $breakpoint == ultrawide {
+    @media (min-width: $ultrawide) { @content; }
+  }
+}
+
+// CSS Custom Properties for Theme System
+:root {
+  // Layout
+  --sidebar-width: 22%;
+
+  // Transparency & Glass (Enhanced for depth)
+  --ui-transparency: 0.85;        // Higher for better readability
+  --glass-blur: 20px;             // More blur for immersion
+  --modal-transparency: 0.95;
+
+  // Apple-style Light Mode Colors
+  --color-primary: #007AFF;       // iOS Blue
+  --color-accent: #FF9500;        // iOS Orange
+  --accent-cyan: #00C7BE;         // iOS Teal
+  --accent-purple: #AF52DE;       // iOS Purple
+  --accent-green: #34C759;        // iOS Green
+  --accent-red: #FF3B30;          // iOS Red
+
+  // Backgrounds (Light Mode)
+  --color-bg: rgba(255, 255, 255, 0.85);
+  --color-bg-secondary: rgba(242, 242, 247, 0.85);
+  --color-text: #1C1C1E;
+  --color-text-secondary: #3A3A3C;
+  --color-card-bg: rgba(255, 255, 255, 0.95);
+  --color-border: rgba(0, 0, 0, 0.08);
+
+  // Shadows (Enhanced)
+  --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.08);
+  --shadow-glow: 0 0 20px rgba(0, 122, 255, 0.3);
+  --shadow-glow-cyan: 0 0 15px rgba(0, 199, 190, 0.4);
+  --shadow-glow-purple: 0 0 15px rgba(175, 82, 222, 0.4);
+}
+
+// Apple Dark Mode
+[data-theme="dark"] {
+  --ui-transparency: 0.85;
+  --glass-blur: 20px;
+  --modal-transparency: 0.90;
+
+  --color-bg: rgba(28, 28, 30, 0.85);
+  --color-bg-secondary: rgba(44, 44, 46, 0.85);
+  --color-text: #F5F5F7;
+  --color-text-secondary: #EBEBF5;
+  --color-card-bg: rgba(44, 44, 46, 0.95);
+  --color-border: rgba(255, 255, 255, 0.12);
+
+  --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 30px rgba(0, 122, 255, 0.5);
+  --shadow-glow-cyan: 0 0 20px rgba(0, 199, 190, 0.6);
+  --shadow-glow-purple: 0 0 20px rgba(175, 82, 222, 0.6);
+}
+
+// Light Theme (explicit)
+[data-theme="light"] {
+  --ui-transparency: 0.85;
+  --modal-transparency: 0.95;
+
+  --color-bg: rgba(255, 255, 255, 0.85);
+  --color-bg-secondary: rgba(242, 242, 247, 0.85);
+  --color-text: #1C1C1E;
+  --color-text-secondary: #3A3A3C;
+  --color-card-bg: rgba(255, 255, 255, 0.95);
+  --color-border: rgba(0, 0, 0, 0.08);
+}
+
+// Glassmorphism Mixin
+@mixin glass-card {
+  backdrop-filter: blur(var(--glass-blur));
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+// Respect reduced motion preference
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// Base styles
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  background: linear-gradient(135deg, #F5F7FA 0%, #E8EAF6 100%);
+  color: $color-dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-width: $mobile;
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
+
+  // Dark mode gradient background
+  &[data-theme="dark"] {
+    background: linear-gradient(135deg, #1C1C1E 0%, #2C2C2E 100%);
+  }
+}
+
+// Button styles
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-height: 44px;
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.btn-primary {
+  @extend .btn;
+  background-color: $color-primary;
+  color: $color-light;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.btn-accent {
+  @extend .btn;
+  background-color: $color-accent;
+  color: $color-light;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.btn-secondary {
+  @extend .btn;
+  background-color: $color-gray-200;
+  color: $color-dark;
+
+  &:hover {
+    background-color: $color-gray-300;
+  }
+}
+
+// Container
+.container {
+  margin: 0 0;
+}
+
+// Utility classes
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.w-full {
+  width: 100%;
+  margin: 0%;
+}
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.mt-auto {
+  margin-top: auto;
+}
+
+.gap-4 {
+  gap: rem;
+}
+
+.gap-8 {
+  gap: 2rem;
+}
+
+.shadow {
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+.shadow-md {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.shadow-xl {
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+.rounded {
+  border-radius: 0.25rem;
+}
+
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+
+.rounded-xl {
+  border-radius: 0.75rem;
+}
+
+.rounded-2xl {
+  border-radius: 1rem;
+}
+
+// Gradient backgrounds
+.gradient-bg {
+  background: linear-gradient(135deg, #E0F2FE 0%, #FED7AA 100%);
+}
